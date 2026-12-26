@@ -59,13 +59,14 @@ section[hidden] { display: none; }
 .nav { position: fixed; z-index: 60; top: 12px; left: 0; right: 0; padding: 0 12px; pointer-events: none; }
 .nav-in { pointer-events: auto; display: flex; align-items: center; gap: 14px; max-width: 1200px; margin: 0 auto; padding: 8px 10px 8px 18px; border-radius: 999px; background: rgba(8, 12, 26, .38); border: 1px solid var(--line); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); transition: background .3s, box-shadow .3s; }
 .nav.scrolled .nav-in { background: rgba(8, 12, 26, .72); box-shadow: 0 14px 40px -20px rgba(0, 0, 0, .8); }
-.brand img { height: 38px; width: auto; }
+.brand img { height: 28px; width: auto; }
 .nav .links { display: flex; align-items: center; gap: 4px; margin: 0 auto; }
 .nav .links a { text-decoration: none; font-size: 13.5px; padding: 8px 11px; border-radius: 999px; color: var(--soft); transition: color .2s, background .2s; white-space: nowrap; }
 .nav .links a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
 .nav .links a.active:not(.cta) { color: #fff; background: rgba(255, 255, 255, .12); }
 .nav .links a.cta { background: var(--accent); color: var(--on-accent); font-weight: 700; margin-left: 6px; }
 .nav .links a.cta:hover { filter: brightness(1.08); }
+.nav .links a.cal { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; border: 1px solid var(--accent); color: #fff; font-weight: 700; }
 .social { display: flex; gap: 8px; flex: none; }
 .social a { width: 32px; height: 32px; border-radius: 50%; transition: transform .2s var(--ease), box-shadow .2s; }
 .social a:hover { transform: translateY(-2px) scale(1.1); box-shadow: 0 8px 18px -6px rgba(117, 177, 229, .7); }
@@ -76,6 +77,8 @@ section[hidden] { display: none; }
 .hero-media { position: absolute; inset: -6% 0; z-index: -2; will-change: transform; }
 .hero-media video, .hero-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-poster { animation: kenburns 24s ease-in-out infinite alternate; }
+.hero-media video { opacity: 0; transition: opacity 1s linear; }
+.hero-media video.on { opacity: 1; }
 .hero-media video + .hero-poster { transition: opacity 1s; }
 .hero-media.playing .hero-poster { opacity: 0; animation: none; }
 @keyframes kenburns { to { transform: scale(1.12) translate(-1.5%, -1%); } }
@@ -195,7 +198,7 @@ footer .eq { position: relative; height: 70px; opacity: .5; }
 .item .desc { margin: 4px 0 6px; color: var(--soft); white-space: pre-line; }
 
 /* Bodas / Eventos sociales */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.duo { display: grid; grid-template-columns: 1fr; gap: 20px; }
 .media-card { position: relative; min-height: 560px; display: flex; align-items: flex-end; border-radius: 36px; overflow: hidden; border: 1px solid var(--line); isolation: isolate; }
 .f-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
 .media-card:hover .f-media { transform: scale(1.06); }
@@ -210,6 +213,10 @@ footer .eq { position: relative; height: 70px; opacity: .5; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 30px; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; cursor: zoom-in; border: 1px solid var(--line); transition: transform .5s var(--ease), filter .3s; }
 .gallery img:hover { transform: scale(1.03); filter: brightness(1.1) saturate(1.15); }
+.gallery.insta img { aspect-ratio: 4 / 5; cursor: pointer; display: block; }
+.gallery .post { position: relative; }
+.gallery .post .play { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(6, 9, 19, .55); color: #fff; pointer-events: none; }
+#galeria-title a { color: var(--sky); text-decoration: none; }
 
 /* Cobertura */
 .map { margin: 28px 0 0; }
@@ -217,7 +224,19 @@ footer .eq { position: relative; height: 70px; opacity: .5; }
 
 /* Contacto */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(24px, 5vw, 64px); margin-top: 20px; }
-.checklist { padding-left: 20px; color: var(--soft); }
+.form { display: grid; gap: 14px; padding: 24px; align-content: start; }
+.form label { display: flex; flex-wrap: wrap; gap: 6px 4px; font-size: 14px; color: var(--soft); }
+.form label span { color: var(--muted); }
+.form input, .form textarea { width: 100%; font: inherit; font-size: 16px; color: #fff; background: rgba(8, 12, 26, .5); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; }
+.form textarea { resize: vertical; }
+.form input[type="date"] { color-scheme: dark; min-height: 46px; }
+.form input:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--sky); outline-offset: 1px; }
+.form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.form .btn:disabled { opacity: .6; cursor: wait; }
+.form .hp { position: absolute; left: -9999px; }
+.form p { margin: 0; }
+.form-status:empty { display: none; }
+.form-note { font-size: 12.5px; color: var(--muted); }
 
 footer { text-align: center; color: var(--muted); padding: 10px 20px 40px; font-size: 14px; }
 footer p { margin: 0; }
@@ -247,7 +266,7 @@ dialog#lightbox::backdrop { background: rgba(3, 6, 14, .88); backdrop-filter: bl
 }
 @media (max-width: 640px) {
   .cards { grid-template-columns: 1fr; }
-  .svc { aspect-ratio: 4 / 3; }
+  .svc { aspect-ratio: 4 / 5; }
   .grid { grid-auto-rows: minmax(52px, auto); gap: 3px; }
   .day { min-height: 52px; padding: 4px; border-radius: 10px; }
   .day .ev, .day .more { display: none; }
@@ -271,7 +290,9 @@ section[id], article[id] { scroll-margin-top: 90px; }
 /* Servicios: real photos instead of icons */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
 .svc { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); isolation: isolate; background: #0b1020; }
-.svc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease), filter .4s; }
+.svc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease), filter .4s, clip-path .9s var(--ease); }
+.svc img.after { clip-path: inset(0 100% 0 0); }
+.svc:hover img.after, .svc.on img.after { clip-path: inset(0 0 0 0); }
 .svc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6, 9, 19, 0) 35%, rgba(6, 9, 19, .88) 100%); }
 .svc:hover img { transform: scale(1.08); filter: saturate(1.15); }
 .svc-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 24px; }
@@ -285,3 +306,29 @@ section[id], article[id] { scroll-margin-top: 90px; }
 .contact-card .bico { width: 52px; height: 52px; flex: none; }
 .contact-card small { display: block; color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .contact-card b { font-size: clamp(17px, 2.2vw, 22px); overflow-wrap: anywhere; }
+
+/* ---------- floating Spotify playlist button: cover with a vinyl record spinning out of it ---------- */
+.grooves { position: fixed; z-index: 55; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; --size: 76px; }
+.grooves-art { position: relative; width: var(--size); height: var(--size); }
+.grooves-art img { position: relative; width: 100%; height: 100%; border-radius: 16px; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .8), 0 0 0 1px var(--line); transition: transform .35s var(--ease); animation: grooves-glow 2.4s ease-in-out infinite; }
+.grooves-disc { position: absolute; inset: 5%; border-radius: 50%; translate: 0 -34%; transition: translate .45s var(--ease);
+  background:
+    radial-gradient(circle, #fff 0 3%, #1d63ff 4% 17%, transparent 18%),
+    conic-gradient(from 0deg, transparent 0 8%, rgba(45, 120, 255, .95) 16%, transparent 26% 55%, rgba(45, 120, 255, .8) 66%, transparent 76%),
+    repeating-radial-gradient(circle, #05070d 0 2px, #1b2338 2px 3px);
+  animation: grooves-spin 3s linear infinite; }
+.grooves:hover .grooves-disc, .grooves:focus-visible .grooves-disc { translate: 0 -54%; }
+.grooves:hover img, .grooves:focus-visible img { transform: scale(1.06); }
+.grooves-eq { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+.grooves-eq i { width: 3px; height: 100%; border-radius: 2px; background: #fff; transform-origin: bottom; animation: grooves-beat .9s ease-in-out infinite alternate; }
+.grooves-eq i:nth-child(2) { animation-duration: .55s; animation-delay: -.3s; }
+.grooves-eq i:nth-child(3) { animation-duration: .75s; animation-delay: -.6s; }
+.grooves-eq i:nth-child(4) { animation-duration: .65s; animation-delay: -.15s; }
+.grooves-label { padding: 8px 14px; border-radius: 999px; background: rgba(8, 12, 26, .85); border: 1px solid var(--line); font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity .25s, transform .25s; pointer-events: none; }
+.grooves:hover .grooves-label, .grooves:focus-visible .grooves-label { opacity: 1; transform: none; }
+/* slide uses `translate` and spin uses `rotate`: with `transform` the record would orbit instead */
+@keyframes grooves-spin { to { rotate: 360deg; } }
+@keyframes grooves-beat { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@keyframes grooves-glow { 50% { box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .8), 0 0 26px 3px rgba(45, 120, 255, .75); } }
+@media (max-width: 640px) { .grooves { --size: 60px; right: 14px; bottom: 14px; } .grooves-label { display: none; } }
+@media (prefers-reduced-motion: reduce) { .grooves-art img, .grooves-disc, .grooves-eq i { animation: none; } }

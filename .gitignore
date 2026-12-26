@@ -3,3 +3,6 @@ node_modules
 .tokens.json
 out
 site/calendar.json
+site/instagram.json
+site/assets/instagram/
+.DS_Store

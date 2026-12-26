@@ -2,43 +2,34 @@ export const CONFIG = {
   brand: 'armusic',
   contact: {
     email: 'armusicmexico@me.com',
-    whatsapp: '525611608901', // digits only, with country code
-    phoneDisplay: '+52 56 1160 8901',
+    whatsapp: '525517983970', // digits only, with country code
+    phoneDisplay: '+52 55 1798 3970',
     instagram: 'armusic_mx', // handle without @
   },
-  // Hero background video (muted loop). Leave empty to show the photo with a slow zoom.
-  // Put files in site/assets/video/ and write the paths here, e.g. mp4: 'assets/video/hero.mp4'.
-  heroVideo: { mp4: '', webm: '', poster: 'assets/hero.jpg' },
+  // Hero background: muted clips played one after another, in this order, then from the start again.
+  // Leave the list empty to show only the photo.
+  heroVideo: {
+    clips: [
+      'assets/video/hero-1.mp4',
+      'assets/video/hero-2.mp4',
+      'assets/video/hero-3.mp4',
+      'assets/video/hero-4.mp4',
+      'assets/video/hero-5.mp4',
+    ],
+  },
 
   // "En acción" row. format: 'vertical' (9:16) or 'horizontal' (16:9). Add src for a video; without src the card shows its photo.
   videos: [
-    { title: 'La primera pista', format: 'horizontal', src: '', poster: 'assets/gallery/09.jpg' },
-    { title: 'Iluminación de pista', format: 'vertical', src: '', poster: 'assets/gallery/05.jpg' },
-    { title: 'Bodas', format: 'vertical', src: '', poster: 'assets/gallery/06.jpg' },
-    { title: 'Montajes', format: 'horizontal', src: '', poster: 'assets/gallery/12.jpg' },
-    { title: 'Eventos sociales', format: 'vertical', src: '', poster: 'assets/gallery/10.jpg' },
-  ],
-
-  // Optional looping videos behind the Bodas / Eventos sociales cards
-  featureVideos: { bodas: '', eventos: '' },
-
-  // Photos shown in the gallery, in order. Put the files in site/assets/gallery/.
-  gallery: [
-    'assets/gallery/02.jpg',
-    'assets/gallery/04.jpg',
-    'assets/gallery/05.jpg',
-    'assets/gallery/06.jpg',
-    'assets/gallery/07.jpg',
-    'assets/gallery/08.jpg',
-    'assets/gallery/09.jpg',
-    'assets/gallery/10.jpg',
-    'assets/gallery/12.jpg',
-    'assets/gallery/13.jpg',
-    'assets/gallery/14.jpg',
-    'assets/gallery/15.jpg',
-    'assets/gallery/16.jpg',
-    'assets/gallery/17.jpg',
-    'assets/gallery/18.jpg',
-    'assets/gallery/19.jpg',
+    { title: 'Primer baile en el jardín', format: 'horizontal', src: 'assets/video/baile-jardin.mp4', poster: 'assets/video/baile-jardin.jpg' },
+    { title: 'La pista desde la cabina', format: 'vertical', src: 'assets/video/evento-5.mp4', poster: 'assets/video/evento-5.jpg' },
+    { title: 'Fiesta con los novios', format: 'horizontal', src: 'assets/video/evento-1.mp4', poster: 'assets/video/evento-1.jpg' },
+    { title: 'Energía en la pista', format: 'vertical', src: 'assets/video/evento-4.mp4', poster: 'assets/video/evento-4.jpg' },
+    { title: 'Baile de novios bajo la carpa', format: 'horizontal', src: 'assets/video/baile-carpa.mp4', poster: 'assets/video/baile-carpa.jpg' },
+    { title: 'Montaje en el jardín', format: 'vertical', src: 'assets/video/evento-6.mp4', poster: 'assets/video/evento-6.jpg' },
+    { title: 'Primer baile bajo las esferas', format: 'horizontal', src: 'assets/video/baile-esferas.mp4', poster: 'assets/video/baile-esferas.jpg' },
+    { title: 'Decoración y ambiente', format: 'vertical', src: 'assets/video/evento-7.mp4', poster: 'assets/video/evento-7.jpg' },
+    { title: 'Luces y fiesta', format: 'horizontal', src: 'assets/video/evento-3.mp4', poster: 'assets/video/evento-3.jpg' },
+    { title: 'Montaje en la hacienda', format: 'vertical', src: 'assets/video/evento-8.mp4', poster: 'assets/video/evento-8.jpg' },
+    { title: 'Ambiente de noche', format: 'horizontal', src: 'assets/video/evento-2.mp4', poster: 'assets/video/evento-2.jpg' },
   ],
 }

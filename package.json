@@ -8,6 +8,8 @@
     "auth": "tsx --env-file=.env src/auth.ts",
     "sync": "tsx --env-file=.env src/sync.ts",
     "sync:ci": "tsx src/sync.ts",
+    "instagram": "tsx --env-file=.env src/instagram.ts",
+    "instagram:ci": "tsx src/instagram.ts",
     "site": "node scripts/dev-server.mjs",
     "typecheck": "tsc --noEmit"
   },

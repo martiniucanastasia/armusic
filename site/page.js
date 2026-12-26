@@ -30,6 +30,32 @@ $('c-ig').href = `https://instagram.com/${instagram}`
 $('c-ig-t').textContent = `@${instagram}`
 $('year').textContent = new Date().getFullYear()
 
+/* ---------- request form: FormSubmit forwards it to our email (the site has no server) ---------- */
+const form = $('form')
+// no past dates (local date, so late evenings don't jump to tomorrow)
+form.fecha_del_evento.min = new Date().toLocaleDateString('en-CA')
+form.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const button = form.querySelector('button')
+  const status = $('form-status')
+  button.disabled = true
+  status.textContent = 'Enviando…'
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), _subject: 'Nueva solicitud desde armusic.mx', _template: 'table' }),
+    })
+    // FormSubmit can answer 200 with success "false", e.g. before the address is activated.
+    if (!res.ok || String((await res.json()).success) !== 'true') throw new Error('not sent')
+    form.reset()
+    status.textContent = '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.'
+  } catch {
+    status.textContent = 'No se pudo enviar. Escríbenos por WhatsApp o correo, por favor.'
+  }
+  button.disabled = false
+})
+
 /* ---------- lightbox (photos and videos) ---------- */
 const lightbox = $('lightbox')
 const lbBody = $('lb-body')
@@ -62,15 +88,52 @@ if (h1) {
 }
 
 const heroMedia = $('hero-media')
-const hv = CONFIG.heroVideo ?? {}
-if ((hv.mp4 || hv.webm) && !reduced && !saveData) {
-  const v = el('video', { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'auto', poster: hv.poster || '' })
-  v.setAttribute('muted', '')
-  if (hv.webm) v.append(el('source', { src: hv.webm, type: 'video/webm' }))
-  if (hv.mp4) v.append(el('source', { src: hv.mp4, type: 'video/mp4' }))
-  v.addEventListener('playing', () => heroMedia.classList.add('playing'))
-  heroMedia.prepend(v)
-  v.play().catch(() => {})
+const clips = CONFIG.heroVideo?.clips ?? []
+if (clips.length && !reduced && !saveData) {
+  // Two stacked players: while one plays, the other loads the next clip, then they cross-fade.
+  const players = [0, 1].map(() => {
+    const v = el('video', { muted: true, playsInline: true, preload: 'auto' })
+    v.setAttribute('muted', '')
+    heroMedia.prepend(v)
+    return v
+  })
+  const FADE = 1 // seconds, same as the CSS transition
+  let front = 0 // which player is on screen
+  let index = 0 // which clip it shows
+  let visible = true
+
+  const load = (v, i) => {
+    v.src = clips[i % clips.length]
+    v.load()
+  }
+  const advance = () => {
+    const old = players[front]
+    front = 1 - front
+    index = (index + 1) % clips.length
+    players[front].currentTime = 0
+    players[front].play().catch(() => {})
+    players[front].classList.add('on')
+    old.classList.remove('on')
+    setTimeout(() => load(old, index + 1), FADE * 1000)
+  }
+
+  players.forEach((v, n) => {
+    v.addEventListener('timeupdate', () => {
+      if (n === front && v.duration - v.currentTime <= FADE) advance()
+    })
+    v.addEventListener('playing', () => heroMedia.classList.add('playing'))
+  })
+  load(players[0], 0)
+  load(players[1], 1)
+  players[0].classList.add('on')
+  players[0].play().catch(() => {})
+
+  // no point decoding video the visitor has scrolled past
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === visible) return
+    visible = e.isIntersecting
+    visible ? players[front].play().catch(() => {}) : players.forEach((v) => v.pause())
+  }).observe(document.querySelector('.hero'))
 }
 
 /* ---------- equaliser bars + wave dividers ---------- */
@@ -98,6 +161,12 @@ const reveal = new IntersectionObserver(
   { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
 )
 document.querySelectorAll('[data-reveal]').forEach((n) => reveal.observe(n))
+
+/* ---------- service cards: without a mouse, the second photo shows as the card reaches mid-screen ---------- */
+if (matchMedia('(hover: none)').matches) {
+  const swap = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' })
+  document.querySelectorAll('.svc').forEach((c) => swap.observe(c))
+}
 
 /* ---------- colour flow: the background hue follows the section in view ---------- */
 const flow = $('flow')
@@ -198,7 +267,7 @@ if (videos.length) {
       card.append(vid, el('span', { className: 'play', innerHTML: '<svg class="ico"><use href="#i-play"/></svg>' }))
       playable.push(vid)
       card.onclick = () => {
-        const big = el('video', { src: v.src, controls: true, autoplay: true, playsInline: true })
+        const big = el('video', { src: v.src, poster: v.poster ?? '', controls: true, autoplay: true, playsInline: true })
         openLightbox(big)
       }
     } else if (v.poster) {
@@ -227,32 +296,34 @@ if (videos.length) {
   $('rail-next').onclick = () => rail.scrollBy({ left: step(), behavior: 'smooth' })
 }
 
-/* ---------- feature cards: optional looping video behind Bodas / Eventos ---------- */
-const fv = CONFIG.featureVideos ?? {}
-for (const [key, id] of [['bodas', 'card-bodas'], ['eventos', 'eventos-sociales']]) {
-  const src = fv[key]
-  if (!src || reduced || saveData) continue
-  const card = $(id)
-  const vid = el('video', { className: 'f-media', src, muted: true, loop: true, playsInline: true, preload: 'none' })
-  vid.setAttribute('muted', '')
-  card.prepend(vid)
-  new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? vid.play().catch(() => {}) : vid.pause())), { threshold: 0.3 }).observe(card)
+/* ---------- Instagram feed (section stays hidden until connected) ---------- */
+const box = $('gallery')
+const addTile = (node, i) => {
+  node.setAttribute('data-reveal', '')
+  node.style.setProperty('--i', i % 4)
+  box.append(node)
+  reveal.observe(node)
 }
 
-/* ---------- gallery ---------- */
-const photos = CONFIG.gallery ?? []
-if (photos.length) {
+function showInstagram(posts) {
   $('galeria').hidden = false
-  const box = $('gallery')
-  photos.forEach((src, i) => {
-    const img = el('img', { src, loading: 'lazy', alt: 'Evento armusic' })
-    img.setAttribute('data-reveal', '')
-    img.style.setProperty('--i', i % 4)
-    img.onerror = () => img.remove()
-    img.onclick = () => openLightbox(el('img', { src, alt: 'Evento armusic' }))
-    box.append(img)
-    reveal.observe(img)
+  $('nav-gallery').hidden = false
+  // The sections below move down one number when the feed is shown.
+  document.querySelector('#cobertura .eyebrow').textContent = '05 · Cobertura'
+  document.querySelector('#contacto .eyebrow').textContent = '06 · Contacto'
+  const handle = el('a', { href: `https://instagram.com/${instagram}`, target: '_blank', rel: 'noopener', textContent: `@${instagram}` })
+  $('galeria-title').replaceChildren('Síguenos en ', handle)
+  box.classList.add('insta')
+  posts.forEach((p, i) => {
+    const img = el('img', { src: p.image, alt: p.caption || 'Publicación de armusic en Instagram', loading: 'lazy' })
+    const tile = el('a', { href: p.url, target: '_blank', rel: 'noopener', className: 'post', title: p.caption }, img)
+    if (p.type === 'VIDEO') tile.append(el('span', { className: 'play', innerHTML: '<svg class="ico"><use href="#i-play"/></svg>' }))
+    addTile(tile, i)
   })
-} else {
-  $('nav-gallery').hidden = true
 }
+
+// instagram.json only exists once the daily job has a token.
+fetch('instagram.json', { cache: 'no-cache' })
+  .then((r) => (r.ok ? r.json() : null))
+  .catch(() => null)
+  .then((feed) => feed?.posts?.length && showInstagram(feed.posts))
