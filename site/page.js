@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js?v=__V__'
+import { WEDDING_PRICING, estimate } from './pricing.js?v=__V__'
 
 const $ = (id) => document.getElementById(id)
 const el = (tag, props = {}, ...kids) => {
@@ -56,6 +57,27 @@ form.addEventListener('submit', async (e) => {
   }
   button.disabled = false
 })
+
+/* ---------- wedding price estimator ---------- */
+const guests = $('est-guests')
+const options = $('est-options')
+const pesos = new Intl.NumberFormat('en-US') // $75,000, as written in Mexico
+Object.assign(guests, WEDDING_PRICING.guests)
+// value is set after min/max/step, otherwise the browser clamps it
+guests.value = WEDDING_PRICING.guests.default
+// Audio y DJ is fixed; every add-on has its own checkbox, built from the pricing config
+const addOption = (text, props) => options.append(el('label', {}, el('input', { type: 'checkbox', ...props }), el('span', { textContent: text })))
+addOption(WEDDING_PRICING.included, { checked: true, disabled: true })
+WEDDING_PRICING.addons.forEach(({ service }, i) => addOption(service, { value: i }))
+function renderEstimate() {
+  const selected = [...options.querySelectorAll('input:checked:not(:disabled)')].map((c) => Number(c.value))
+  $('est-guests-out').textContent = guests.value
+  $('est-price').textContent = `$${pesos.format(estimate(Number(guests.value), selected))} MXN`
+  guests.style.setProperty('--fill', `${((guests.value - guests.min) / (guests.max - guests.min)) * 100}%`)
+}
+guests.addEventListener('input', renderEstimate)
+options.addEventListener('change', renderEstimate)
+renderEstimate()
 
 /* ---------- lightbox (photos and videos) ---------- */
 const lightbox = $('lightbox')
@@ -311,7 +333,8 @@ function showInstagram(posts) {
   $('nav-gallery').hidden = false
   // The sections below move down one number when the feed is shown.
   document.querySelector('#cobertura .eyebrow').textContent = '05 · Cobertura'
-  document.querySelector('#contacto .eyebrow').textContent = '06 · Contacto'
+  document.querySelector('#calendario .eyebrow').textContent = '06 · Calendario'
+  document.querySelector('#contacto .eyebrow').textContent = '07 · Contacto'
   const handle = el('a', { href: `https://instagram.com/${instagram}`, target: '_blank', rel: 'noopener', textContent: `@${instagram}` })
   $('galeria-title').replaceChildren('Síguenos en ', handle)
   box.classList.add('insta')

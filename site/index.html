@@ -49,6 +49,7 @@
       <span class="links">
         <a href="#servicios">Servicios</a>
         <a href="#videos" id="nav-videos">En acción</a>
+        <a href="#estimador">Cotizador</a>
         <a href="#galeria" id="nav-gallery" hidden>Instagram</a>
         <a href="#cobertura">Cobertura</a>
         <a href="#calendario" class="cal"><svg class="ico sm"><use href="#i-calendar"/></svg> Calendario</a>
@@ -118,24 +119,30 @@
       <div class="rail" id="rail" tabindex="0" aria-label="Videos de eventos"></div>
     </section>
 
-    <section id="calendario" class="panel" data-hue="230">
+    <section id="cotizador" class="panel centered" data-hue="300">
       <div class="wrap">
-        <p class="eyebrow" data-reveal>03 · Calendario</p>
-        <div class="cal-panel glass" data-reveal>
-          <div class="cal-title">
-            <span class="badge"><svg class="ico"><use href="#i-calendar"/></svg></span>
-            <div>
-              <h2>Calendario</h2>
-              <p class="muted">Consulta nuestras fechas y los próximos eventos.</p>
-            </div>
+        <p class="eyebrow" data-reveal>03 · Bodas</p>
+        <h2 data-reveal>Cotiza tu boda.</h2>
+        <div class="estimator glass" id="estimador">
+          <div class="est-field">
+            <div class="est-head"><label for="est-guests">Número de invitados</label><output id="est-guests-out" for="est-guests">200</output></div>
+            <input type="range" id="est-guests">
           </div>
-          <div class="cal-head">
-            <button id="prev" aria-label="Mes anterior">‹</button>
-            <h3 id="month"></h3>
-            <button id="next" aria-label="Mes siguiente">›</button>
+          <fieldset class="est-field">
+            <legend>Servicios</legend>
+            <p class="est-hint">Audio y DJ está incluido. Agrega lo que quieras.</p>
+            <div class="est-options" id="est-options"></div>
+          </fieldset>
+          <div class="est-total">
+            <p>Precio estimado</p>
+            <output id="est-price" for="est-guests">$75,000 MXN</output>
+            <ul class="est-notes" aria-label="Notas">
+              <li>Estos precios no incluyen IVA.</li>
+              <li>Precios en pesos mexicanos.</li>
+              <li>La fecha está sujeta a disponibilidad.</li>
+              <li>Precios considerados para Ciudad de México, Estado de México, Morelos, Querétaro, San Miguel de Allende, Puebla, Acapulco y Toluca.</li>
+            </ul>
           </div>
-          <div id="grid" class="grid"></div>
-          <div id="agenda" class="agenda"></div>
         </div>
       </div>
     </section>
@@ -156,9 +163,31 @@
       </div>
     </section>
 
+    <section id="calendario" class="panel" data-hue="230">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>05 · Calendario</p>
+        <div class="cal-panel glass" data-reveal>
+          <div class="cal-title">
+            <span class="badge"><svg class="ico"><use href="#i-calendar"/></svg></span>
+            <div>
+              <h2>Calendario</h2>
+              <p class="muted">Consulta nuestras fechas y los próximos eventos.</p>
+            </div>
+          </div>
+          <div class="cal-head">
+            <button id="prev" aria-label="Mes anterior">‹</button>
+            <h3 id="month"></h3>
+            <button id="next" aria-label="Mes siguiente">›</button>
+          </div>
+          <div id="grid" class="grid"></div>
+          <div id="agenda" class="agenda"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="contacto" class="panel" data-hue="140">
       <div class="wrap">
-        <p class="eyebrow" data-reveal>05 · Contacto</p>
+        <p class="eyebrow" data-reveal>06 · Contacto</p>
         <h2 data-reveal>Cuéntanos qué estás planeando.</h2>
         <div class="contact-grid">
           <form class="form glass" id="form" data-reveal>
