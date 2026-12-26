@@ -250,6 +250,11 @@ footer .eq { position: relative; height: 70px; opacity: .5; }
 
 footer { text-align: center; color: var(--muted); padding: 10px 20px 40px; font-size: 14px; }
 footer p { margin: 0; }
+footer .credit { margin-top: 6px; font-size: 13px; }
+footer .credit a { color: var(--soft); font-weight: 600; text-underline-offset: 3px; }
+footer .credit a:hover { color: var(--sky); }
+/* keep the floating playlist button from covering the credit on phones */
+@media (max-width: 640px) { footer { padding-bottom: 92px; } }
 
 /* Lightbox (photos and videos) */
 dialog#lightbox { background: transparent; border: 0; padding: 0; max-width: 96vw; max-height: 96vh; overflow: visible; }

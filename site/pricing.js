@@ -6,7 +6,8 @@ export const WEDDING_PRICING = {
     { upTo: 100, price: 60000 },
     { upTo: 150, price: 70000 },
     { upTo: 200, price: 75000 },
-    { upTo: Infinity, price: 80000 },
+    { upTo: 350, price: 85000 },
+    { upTo: Infinity, price: 95000 },
   ],
   // Audio y DJ is always included (its price is the base above). Each add-on is chosen on its own.
   included: 'Audio y DJ',
