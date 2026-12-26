@@ -1,4 +1,7 @@
 const TZ = 'America/Mexico_City'
+const FULL_DAY = 3 // we cover at most this many weddings on one date
+const BOOKING_SCOPES = ['armusic: Eventos', 'promusic'] // montajes, meetings and the rest don't take a date
+const isFull = (evs) => evs.filter((e) => BOOKING_SCOPES.includes(e.scope)).length >= FULL_DAY
 const PALETTE = ['#4f9be0', '#2bb3c0', '#7b8cf0', '#39b58a', '#5bc0de', '#3f7fbf', '#8fa6e8', '#6cc3a9', '#a58be0', '#f0a860', '#6aa7d8']
 
 const dayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }) // YYYY-MM-DD
@@ -69,6 +72,11 @@ function renderGrid() {
     if (d.getUTCMonth() !== month) cell.classList.add('out')
     if (k === today) cell.classList.add('today')
     if (k === state.selected) cell.classList.add('sel')
+    // past dates aren't bookable anyway, so only today and later are marked
+    if (isFull(evs) && k >= today) {
+      cell.classList.add('full')
+      cell.append(el('span', { className: 'full-band', textContent: 'Lleno' }))
+    }
     for (const e of evs.slice(0, 2)) {
       const chip = el('span', { className: 'ev', textContent: e.title })
       chip.style.setProperty('--c', color(e.scope))
@@ -100,6 +108,7 @@ function renderAgenda() {
   for (const k of [state.selected]) {
     const evs = (state.byDay.get(k) ?? []).slice().sort((a, b) => a.start.localeCompare(b.start))
     box.append(el('h4', { textContent: longDayFmt.format(keyToDate(k)) }))
+    if (isFull(evs) && k >= dayFmt.format(new Date())) box.append(el('p', { className: 'full-note', textContent: 'Fecha llena: ya no tenemos disponibilidad para este día.' }))
     if (!evs.length) box.append(el('p', { className: 'muted', textContent: 'Sin eventos.' }))
     evs.forEach((e) => box.append(itemNode(e)))
   }
