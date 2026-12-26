@@ -6,6 +6,9 @@ export const CONFIG = {
     phoneDisplay: '+52 55 1798 3970',
     instagram: 'armusic_mx', // handle without @
   },
+  // Request form: access key from web3forms.com, sent by them to our email. It is meant to be public.
+  web3formsKey: '2db4d01b-3b1d-49c5-b2bd-7304d8139ab7',
+
   // Hero background: muted clips played one after another, in this order, then from the start again.
   // Leave the list empty to show only the photo.
   heroVideo: {

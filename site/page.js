@@ -30,7 +30,7 @@ $('c-ig').href = `https://instagram.com/${instagram}`
 $('c-ig-t').textContent = `@${instagram}`
 $('year').textContent = new Date().getFullYear()
 
-/* ---------- request form: FormSubmit forwards it to our email (the site has no server) ---------- */
+/* ---------- request form: Web3Forms forwards it to our email (the site has no server) ---------- */
 const form = $('form')
 // no past dates (local date, so late evenings don't jump to tomorrow)
 form.fecha_del_evento.min = new Date().toLocaleDateString('en-CA')
@@ -41,13 +41,14 @@ form.addEventListener('submit', async (e) => {
   button.disabled = true
   status.textContent = 'Enviando…'
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+    if (!CONFIG.web3formsKey) throw new Error('no access key')
+    const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
+      signal: AbortSignal.timeout(30000), // the service can hang; never leave the visitor waiting forever
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), _subject: 'Nueva solicitud desde armusic.mx', _template: 'table' }),
+      body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject: 'Nueva solicitud desde armusic.mx', from_name: 'armusic.mx', ...Object.fromEntries([...new FormData(form)].filter(([, value]) => value)) }),
     })
-    // FormSubmit can answer 200 with success "false", e.g. before the address is activated.
-    if (!res.ok || String((await res.json()).success) !== 'true') throw new Error('not sent')
+    if (!res.ok || (await res.json()).success !== true) throw new Error('not sent')
     form.reset()
     status.textContent = '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.'
   } catch {
