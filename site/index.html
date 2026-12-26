@@ -196,7 +196,18 @@
             <label>Correo <span>(opcional)</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
             <label>Fecha del evento<input name="fecha_del_evento" type="date" required></label>
             <label>Lugar del evento<input name="lugar_del_evento" maxlength="120" required placeholder="Ciudad y salón, hacienda, jardín…"></label>
-            <label>Tu solicitud<textarea name="solicitud" rows="4" maxlength="1500" required placeholder="Tipo de evento, número de invitados, servicios de interés…"></textarea></label>
+            <label>Número de invitados<input name="numero_de_invitados" type="number" inputmode="numeric" min="1" max="5000" required placeholder="200"></label>
+            <fieldset class="form-services">
+              <legend>Servicios que te interesan</legend>
+              <label><input type="checkbox" name="servicios" value="Audio y DJ" checked> Audio y DJ</label>
+              <label><input type="checkbox" name="servicios" value="Iluminación de pista"> Iluminación de pista</label>
+              <label><input type="checkbox" name="servicios" value="Iluminación robótica"> Iluminación robótica</label>
+              <label><input type="checkbox" name="servicios" value="Láser y FX"> Láser y FX</label>
+              <label><input type="checkbox" name="servicios" value="Iluminación arquitectónica"> Iluminación arquitectónica</label>
+              <label><input type="checkbox" name="servicios" value="Iluminación puntual de mesas"> Iluminación puntual de mesas</label>
+              <label><input type="checkbox" name="servicios" value="Pantallas"> Pantallas</label>
+            </fieldset>
+            <label>Tu solicitud<textarea name="solicitud" rows="4" maxlength="1500" required placeholder="Tipo de evento y cualquier detalle importante…"></textarea></label>
             <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="btn" type="submit">Enviar solicitud</button>
             <p class="form-status" id="form-status" role="status"></p>

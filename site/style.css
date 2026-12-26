@@ -234,6 +234,11 @@ footer .eq { position: relative; height: 70px; opacity: .5; }
 .form label span { color: var(--muted); }
 .form input, .form textarea { width: 100%; font: inherit; font-size: 16px; color: #fff; background: rgba(8, 12, 26, .5); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; }
 .form textarea { resize: vertical; }
+.form-services { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.form-services legend { font-size: 14px; color: var(--soft); padding: 0; margin-bottom: 8px; }
+.form .form-services label { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); cursor: pointer; }
+.form .form-services label:has(input:checked) { background: var(--accent-soft); border-color: var(--sky); color: #fff; }
+.form .form-services input { width: 16px; height: 16px; margin: 0; padding: 0; flex: none; accent-color: var(--sky); color-scheme: dark; }
 .form input[type="date"] { color-scheme: dark; min-height: 46px; }
 .form input:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--sky); outline-offset: 1px; }
 .form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 700; }

@@ -41,13 +41,18 @@ form.addEventListener('submit', async (e) => {
   const status = $('form-status')
   button.disabled = true
   status.textContent = 'Enviando…'
+  const data = new FormData(form)
+  // several boxes share one name, so they are joined into a single line of the email
+  const services = data.getAll('servicios').join(', ')
+  data.delete('servicios')
+  if (services) data.set('servicios', services)
   try {
     if (!CONFIG.web3formsKey) throw new Error('no access key')
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       signal: AbortSignal.timeout(30000), // the service can hang; never leave the visitor waiting forever
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject: 'Nueva solicitud desde armusic.mx', from_name: 'armusic.mx', ...Object.fromEntries([...new FormData(form)].filter(([, value]) => value)) }),
+      body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject: 'Nueva solicitud desde armusic.mx', from_name: 'armusic.mx', ...Object.fromEntries([...data].filter(([, value]) => value)) }),
     })
     if (!res.ok || (await res.json()).success !== true) throw new Error('not sent')
     form.reset()
